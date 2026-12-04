@@ -3,374 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSG TECNO | Laboratorio IT, Cámaras CCTV y Software a Medida en Gualeguaychú</title>
-    <meta name="description" content="Más de 20 años de experiencia en Gualeguaychú. Laboratorio de microelectrónica, reparación de PC y notebooks, instalación de cámaras CCTV y sistemas de caja a medida sin abonos.">
-    <style>
-        :root {
-            --bg-dark: #091722;
-            --navy: #0e2433;
-            --navy-card: #122d40;
-            --navy-border: #1e425c;
-            --mint: #3fb88f;
-            --mint-hover: #329e79;
-            --mint-soft: rgba(63, 184, 143, 0.14);
-            --amber: #f59e0b;
-            --bg-light: #f4f7f9;
-            --white: #ffffff;
-            --text-dark: #0f172a;
-            --text-muted: #475569;
-            --border-light: #dce5ec;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.55;
-            overflow-x: hidden;
-        }
-        a { text-decoration: none; color: inherit; }
-        img { max-width: 100%; display: block; }
-
-        .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-
-        /* TOPBAR */
-        .topbar {
-            background: var(--bg-dark);
-            color: #94a3b8;
-            font-size: 0.8rem;
-            padding: 8px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-        }
-        .topbar-inner {
-            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-        }
-        .topbar span strong { color: var(--mint); }
-
-        /* NAVBAR */
-        header {
-            position: sticky; top: 0; z-index: 1000;
-            background: rgba(14, 36, 51, 0.96);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--navy-border);
-        }
-        .nav {
-            display: flex; align-items: center; justify-content: space-between;
-            height: 70px;
-        }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-logo {
-            background: var(--mint); color: var(--bg-dark);
-            font-weight: 900; font-size: 1.15rem; letter-spacing: -0.5px;
-            padding: 6px 10px; border-radius: 8px;
-        }
-        .brand-name { color: var(--white); font-weight: 800; font-size: 1.2rem; letter-spacing: 0.5px; }
-        .brand-name span { color: var(--mint); }
-        .nav-links { display: flex; gap: 26px; list-style: none; }
-        .nav-links a { color: #cbd5e1; font-size: 0.92rem; font-weight: 500; transition: color .2s; }
-        .nav-links a:hover { color: var(--mint); }
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
-            cursor: pointer; border: none; transition: all .2s;
-        }
-        .btn-mint { background: var(--mint); color: var(--bg-dark); box-shadow: 0 6px 20px rgba(63, 184, 143, 0.25); }
-        .btn-mint:hover { background: var(--mint-hover); transform: translateY(-1px); }
-        .btn-outline { background: transparent; color: var(--white); border: 1.5px solid var(--navy-border); }
-        .btn-outline:hover { border-color: var(--mint); color: var(--mint); }
-
-        /* HERO + ASISTENTE INTERACTIVO */
-        .hero {
-            background: radial-gradient(circle at 80% 20%, #163a52 0%, var(--navy) 55%, var(--bg-dark) 100%);
-            color: var(--white);
-            padding: 64px 0 76px;
-        }
-        .hero-grid {
-            display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center;
-        }
-        .badge-exp {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: var(--mint-soft); border: 1px solid rgba(63, 184, 143, 0.35);
-            color: var(--mint); font-size: 0.82rem; font-weight: 700;
-            padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
-        }
-        .hero h1 {
-            font-size: clamp(2.1rem, 4vw, 3.1rem);
-            font-weight: 900; line-height: 1.12; letter-spacing: -0.02em;
-            margin-bottom: 18px;
-        }
-        .hero h1 span { color: var(--mint); }
-        .hero p.lead {
-            color: #cbd5e1; font-size: 1.08rem; margin-bottom: 28px; max-width: 560px;
-        }
-        .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
-        .hero-metrics {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-            padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        .metric strong { display: block; font-size: 1.4rem; color: var(--mint); font-weight: 800; }
-        .metric span { font-size: 0.82rem; color: #94a3b8; }
-
-        /* WIDGET COTIZADOR UX */
-        .quote-card {
-            background: var(--navy-card);
-            border: 1px solid var(--navy-border);
-            border-radius: 18px;
-            padding: 26px;
-            box-shadow: 0 24px 48px rgba(0,0,0,0.35);
-        }
-        .quote-card h3 { font-size: 1.18rem; margin-bottom: 4px; color: var(--white); }
-        .quote-card p.sub { font-size: 0.86rem; color: #94a3b8; margin-bottom: 18px; }
-        .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-        .chip {
-            background: var(--bg-dark); color: #cbd5e1; border: 1px solid var(--navy-border);
-            padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
-            cursor: pointer; transition: all .15s;
-        }
-        .chip.active, .chip:hover {
-            background: var(--mint-soft); border-color: var(--mint); color: var(--mint);
-        }
-        .quote-input {
-            width: 100%; background: var(--bg-dark); border: 1px solid var(--navy-border);
-            color: var(--white); border-radius: 10px; padding: 12px 14px;
-            font-size: 0.92rem; margin-bottom: 14px; font-family: inherit;
-        }
-        .quote-input:focus { outline: none; border-color: var(--mint); }
-        .quote-hint {
-            font-size: 0.78rem; color: #94a3b8; margin-top: 10px; text-align: center;
-        }
-
-        /* SECCIONES GENERALES */
-        section { padding: 72px 0; }
-        .sec-header { text-align: center; max-width: 680px; margin: 0 auto 44px; }
-        .sec-tag {
-            display: inline-block; color: var(--mint-hover); font-weight: 800;
-            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 8px;
-        }
-        .sec-header h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 800; color: var(--navy); margin-bottom: 10px; }
-        .sec-header p { color: var(--text-muted); font-size: 1rem; }
-
-        /* FILTROS DE SERVICIOS */
-        .filter-bar {
-            display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px;
-        }
-        .filter-btn {
-            background: var(--white); border: 1.5px solid var(--border-light); color: var(--text-muted);
-            padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
-            cursor: pointer; transition: all .2s;
-        }
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--navy); border-color: var(--navy); color: var(--white);
-        }
-
-        .services-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px;
-        }
-        .srv-card {
-            background: var(--white); border: 1px solid var(--border-light);
-            border-radius: 16px; padding: 26px; display: flex; flex-direction: column;
-            transition: transform .2s, box-shadow .2s;
-        }
-        .srv-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(14,36,51,0.08); }
-        .srv-card.hidden { display: none; }
-        .srv-icon {
-            width: 46px; height: 46px; border-radius: 12px; background: var(--mint-soft);
-            color: var(--navy); font-size: 1.35rem; display: flex; align-items: center; justify-content: center;
-            margin-bottom: 16px; font-weight: 800;
-        }
-        .srv-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-        .srv-card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px; flex-grow: 1; }
-        .srv-list { list-style: none; margin-bottom: 18px; font-size: 0.86rem; color: #334155; }
-        .srv-list li { padding: 4px 0; display: flex; align-items: center; gap: 8px; }
-        .srv-list li::before { content: "✓"; color: var(--mint-hover); font-weight: 900; }
-        .srv-link {
-            color: var(--navy); font-weight: 700; font-size: 0.88rem;
-            display: inline-flex; align-items: center; gap: 6px; padding-top: 12px;
-            border-top: 1px solid var(--border-light);
-        }
-        .srv-link:hover { color: var(--mint-hover); }
-
-        /* SPOTLIGHT SOFTWARE COMERCIAL */
-        .pos-section {
-            background: var(--navy); color: var(--white);
-        }
-        .pos-box {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
-            background: var(--navy-card); border: 1px solid var(--navy-border);
-            border-radius: 22px; padding: 38px;
-        }
-        .pos-tag {
-            display: inline-block; background: var(--mint); color: var(--bg-dark);
-            font-weight: 800; font-size: 0.78rem; padding: 5px 12px; border-radius: 6px;
-            text-transform: uppercase; margin-bottom: 14px;
-        }
-        .pos-box h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 14px; line-height: 1.2; }
-        .pos-box p { color: #cbd5e1; margin-bottom: 20px; font-size: 0.96rem; }
-        .pos-features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .pos-feat {
-            background: var(--bg-dark); border: 1px solid var(--navy-border);
-            padding: 15px; border-radius: 12px;
-        }
-        .pos-feat strong { display: block; color: var(--mint); font-size: 0.92rem; margin-bottom: 4px; }
-        .pos-feat span { font-size: 0.82rem; color: #94a3b8; }
-
-        /* GALERIA / CASOS DE EXITO CON ZOOM LIGHTBOX */
-        .cases-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;
-        }
-        .case-card {
-            background: var(--white); border: 1px solid var(--border-light);
-            border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
-            box-shadow: 0 6px 20px rgba(14,36,51,0.04);
-        }
-        .case-media {
-            position: relative; height: 300px; background: #0f293a; overflow: hidden; cursor: zoom-in;
-        }
-        .case-media img {
-            width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease;
-        }
-        .case-media:hover img { transform: scale(1.04); }
-        .case-badge {
-            position: absolute; top: 12px; left: 12px;
-            background: rgba(9, 23, 34, 0.88); color: var(--mint);
-            font-size: 0.75rem; font-weight: 700; padding: 5px 10px; border-radius: 6px;
-            border: 1px solid rgba(63,184,143,0.3);
-        }
-        .zoom-hint {
-            position: absolute; bottom: 10px; right: 10px;
-            background: rgba(9,23,34,0.78); color: #fff; font-size: 0.72rem;
-            padding: 4px 8px; border-radius: 6px;
-        }
-
-        /* COMPARADOR ANTES/DESPUES INTERACTIVO */
-        .ba-container {
-            position: relative; height: 300px; overflow: hidden; select-user: none;
-        }
-        .ba-container img {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
-        }
-        .ba-after {
-            clip-path: inset(0 0 0 50%);
-        }
-        .ba-slider {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            opacity: 0; cursor: ew-resize; z-index: 5;
-        }
-        .ba-divider {
-            position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
-            background: var(--mint); z-index: 4; pointer-events: none;
-            box-shadow: 0 0 10px rgba(0,0,0,0.6);
-        }
-        .ba-handle {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            background: var(--mint); color: var(--bg-dark); font-weight: 900;
-            font-size: 0.75rem; padding: 5px 9px; border-radius: 999px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-        }
-        .ba-labels {
-            position: absolute; bottom: 10px; left: 10px; right: 10px;
-            display: flex; justify-content: space-between; z-index: 3; pointer-events: none;
-        }
-        .ba-labels span {
-            background: rgba(9,23,34,0.85); color: #fff; font-size: 0.72rem;
-            font-weight: 700; padding: 3px 8px; border-radius: 5px;
-        }
-
-        .case-body { padding: 22px; flex-grow: 1; display: flex; flex-direction: column; }
-        .case-body h3 { font-size: 1.08rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
-        .case-body p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
-        .case-tech {
-            font-size: 0.78rem; font-weight: 700; color: var(--navy);
-            background: var(--bg-light); padding: 7px 10px; border-radius: 8px;
-        }
-
-        /* LABORATORIO */
-        .lab-wrap {
-            display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: center;
-            background: var(--white); border: 1px solid var(--border-light);
-            border-radius: 20px; padding: 32px;
-        }
-        .lab-img { border-radius: 14px; overflow: hidden; border: 1px solid var(--border-light); }
-        .lab-img img { width: 100%; height: 320px; object-fit: cover; }
-        .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
-        .tool-item {
-            background: var(--bg-light); padding: 12px 14px; border-radius: 10px;
-            border-left: 3px solid var(--mint);
-        }
-        .tool-item strong { display: block; font-size: 0.88rem; color: var(--navy); }
-        .tool-item span { font-size: 0.78rem; color: var(--text-muted); }
-
-        /* FAQ ACORDEON */
-        .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-        .faq-item {
-            background: var(--white); border: 1px solid var(--border-light);
-            border-radius: 12px; overflow: hidden;
-        }
-        .faq-q {
-            width: 100%; text-align: left; background: none; border: none;
-            padding: 18px 22px; font-size: 0.98rem; font-weight: 700; color: var(--navy);
-            display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-        }
-        .faq-q span { color: var(--mint-hover); font-size: 1.3rem; transition: transform .2s; }
-        .faq-item.open .faq-q span { transform: rotate(45deg); }
-        .faq-a {
-            max-height: 0; overflow: hidden; transition: max-height .25s ease;
-            padding: 0 22px; color: var(--text-muted); font-size: 0.92rem;
-        }
-        .faq-item.open .faq-a { max-height: 220px; padding-bottom: 18px; }
-
-        /* FOOTER */
-        footer {
-            background: var(--bg-dark); color: #94a3b8; padding: 54px 0 28px;
-            border-top: 1px solid var(--navy-border);
-        }
-        .footer-grid {
-            display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; margin-bottom: 36px;
-        }
-        .footer-brand p { margin-top: 12px; font-size: 0.9rem; max-width: 340px; }
-        footer h4 { color: var(--white); font-size: 0.95rem; margin-bottom: 14px; }
-        footer ul { list-style: none; font-size: 0.88rem; }
-        footer ul li { margin-bottom: 8px; }
-        footer ul a:hover { color: var(--mint); }
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px;
-            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.82rem;
-        }
-
-        /* BOTON FLOTANTE WHATSAPP */
-        .wa-float {
-            position: fixed; bottom: 22px; right: 22px; z-index: 999;
-            background: #25d366; color: #fff; font-weight: 800; font-size: 0.9rem;
-            padding: 13px 20px; border-radius: 999px;
-            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
-            display: flex; align-items: center; gap: 8px; transition: transform .2s;
-        }
-        .wa-float:hover { transform: scale(1.04); }
-
-        /* LIGHTBOX MODAL */
-        .lightbox {
-            position: fixed; inset: 0; background: rgba(9,23,34,0.92); z-index: 2000;
-            display: none; align-items: center; justify-content: center; padding: 24px;
-        }
-        .lightbox.open { display: flex; }
-        .lightbox img { max-height: 85vh; max-width: 92vw; border-radius: 12px; border: 2px solid var(--mint); }
-        .lightbox-close {
-            position: absolute; top: 20px; right: 26px; color: #fff; font-size: 2rem; cursor: pointer;
-        }
-
-        @media (max-width: 900px) {
-            .hero-grid, .pos-box, .lab-wrap, .footer-grid { grid-template-columns: 1fr; }
-            .nav-links { display: none; }
-            .pos-features, .tools-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+    <title>JSG TECNO | Laboratorio IT, Cámaras CCTV y Sistemas a Medida en Gualeguaychú</title>
+    <meta name="description" content="Servicio técnico especializado en microelectrónica, reparación de PC y notebooks, cámaras de seguridad CCTV, automatización y sistemas de gestión en Gualeguaychú.">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
     <div class="topbar">
-        
         <div class="container topbar-inner">
             <span>📍 <strong>Gualeguaychú y alrededores</strong> • Atención en taller y a domicilio</span>
             <span>📲 WhatsApp Directo: <strong>+54 9 11 5823-5167</strong> • IG: <strong>@jsgtecno.soporteit</strong></span>
@@ -379,14 +18,13 @@
 
     <header>
         <div class="container nav">
-             <img src="img/Logo.jpg" width="80" height="50"  alt="JSG TECNO">
             <a href="#" class="brand">                 
-               <!-- <div class="brand-logo">JSG</div> -->
+                <div class="brand-logo">JSG</div> 
                 <div class="brand-name">JSG <span>TECNO</span></div>
             </a>
             <ul class="nav-links">
                 <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#comercios">Sistema Comercios</a></li>
+                <li><a href="#comercios">Sistemas Gestión</a></li>
                 <li><a href="#trabajos">Trabajos Reales</a></li>
                 <li><a href="#laboratorio">Laboratorio</a></li>
                 <li><a href="#faq">Preguntas</a></li>
@@ -401,19 +39,19 @@
     <section class="hero">
         <div class="container hero-grid">
             <div>
-                <div class="badge-exp">⚡ Más de 20 años de experiencia en tecnología</div>
+                <div class="badge-exp">⚡ Más de 20 años de experiencia en tecnología e industria</div>
                 <h1>Diagnósticos de calidad, <span>soluciones garantizadas.</span></h1>
                 <p class="lead">
-                    Resolvemos desde fallas complejas de microelectrónica en notebooks y PC hasta instalaciones de cámaras de seguridad y sistemas de caja a medida para comercios en Gualeguaychú.
+                    Resolvemos desde fallas de microelectrónica en notebooks y PC hasta instalaciones de cámaras de seguridad, automatización y sistemas de gestión para comercios en Gualeguaychú.
                 </p>
                 <div class="hero-cta">
                     <a href="#trabajos" class="btn btn-mint">Ver Trabajos Reales</a>
-                    <a href="#comercios" class="btn btn-outline">Sistema para Comercios</a>
+                    <a href="#comercios" class="btn btn-outline">Sistemas de Gestión</a>
                 </div>
                 <div class="hero-metrics">
                     <div class="metric"><strong>+20 Años</strong><span>Trayectoria técnica</span></div>
-                    <div class="metric"><strong>100% Real</strong><span>Diagnóstico a nivel componente</span></div>
-                    <div class="metric"><strong>Sin Abonos</strong><span>Sistemas locales de pago único</span></div>
+                    <div class="metric"><strong>100% Real</strong><span>Diagnóstico en laboratorio</span></div>
+                    <div class="metric"><strong>A Medida</strong><span>Software web y local</span></div>
                 </div>
             </div>
 
@@ -426,16 +64,16 @@
                     <button type="button" class="chip active" data-topic="Reparación / Upgrade de PC o Notebook">💻 PC / Notebook</button>
                     <button type="button" class="chip" data-topic="Microelectrónica / Placa Madre">🔬 Microelectrónica</button>
                     <button type="button" class="chip" data-topic="Instalación de Cámaras CCTV">📹 Cámaras CCTV</button>
-                    <button type="button" class="chip" data-topic="Sistema de Caja y Stock para Comercio">🛒 Sistema Comercio</button>
-                    <button type="button" class="chip" data-topic="Página Web para mi Negocio">🌐 Página Web</button>
+                    <button type="button" class="chip" data-topic="Sistema de Gestión (Web o a Medida)">🛒 Sistema Gestión</button>
+                    <button type="button" class="chip" data-topic="Automatización / Proyecto a Medida">⚙️ Automatización</button>
                 </div>
 
-                <textarea id="quoteDetail" class="quote-input" rows="3" placeholder="Contanos brevemente qué equipo tenés, qué falla hace o qué necesitás para tu casa o local..."></textarea>
+                <textarea id="quoteDetail" class="quote-input" rows="3" placeholder="Contanos brevemente qué equipo tenés, qué falla hace o qué necesitás para tu casa, comercio o empresa..."></textarea>
 
                 <button type="button" id="sendWaBtn" class="btn btn-mint" style="width:100%;">
                     Enviar Consulta por WhatsApp ➔
                 </button>
-                <p class="quote-hint">Respuesta directa con jsgtecno Presupuestos claros</p>
+                <p class="quote-hint">Respuesta directa con JSG Tecno • Presupuestos claros</p>
             </div>
         </div>
     </section>
@@ -445,7 +83,7 @@
         <div class="container">
             <div class="sec-header">
                 <span class="sec-tag">Soluciones Integrales</span>
-                <h2>Todo lo que tu equipo o comercio necesita en un solo lugar</h2>
+                <h2>Todo lo que tu equipo, comercio o empresa necesita en un solo lugar</h2>
                 <p>Filtrá por área para ver cómo trabajamos cada solución técnica.</p>
             </div>
 
@@ -453,7 +91,7 @@
                 <button class="filter-btn active" data-filter="all">Todos los Servicios</button>
                 <button class="filter-btn" data-filter="hardware">Hardware y Microelectrónica</button>
                 <button class="filter-btn" data-filter="cctv">Cámaras y Seguridad</button>
-                <button class="filter-btn" data-filter="software">Software y Web</button>
+                <button class="filter-btn" data-filter="software">Software y Automatización</button>
             </div>
 
             <div class="services-grid">
@@ -495,14 +133,14 @@
 
                 <div class="srv-card" data-cat="software">
                     <div class="srv-icon">🛒</div>
-                    <h3>Sistema de Caja y Stock a Medida</h3>
-                    <p>Software diseñado especialmente para despensas, almacenes, verdulerías y comercios de barrio que buscan agilidad real.</p>
+                    <h3>Sistemas de Gestión (Web y a Medida)</h3>
+                    <p>Soluciones adaptadas a la forma de trabajar de tu comercio, club o institución, tanto en la nube como instaladas localmente.</p>
                     <ul class="srv-list">
-                        <li>Lector de barras, pesables en caja y tickets simultáneos</li>
-                        <li>Semáforo de vencimientos por lote y alertas de stock</li>
-                        <li>100% Offline, pago único y sin abonos mensuales</li>
+                        <li><strong>JSG Gestión (Web):</strong> Abono mensual con nube, backups y soporte</li>
+                        <li><strong>Sistemas a Medida (Local):</strong> Pago único, 100% offline y sin abonos</li>
+                        <li>Control de caja, stock, lectores de barras y vencimientos</li>
                     </ul>
-                    <a href="#comercios" class="srv-link">Ver detalles del sistema ➔</a>
+                    <a href="#comercios" class="srv-link">Ver opciones de sistemas ➔</a>
                 </div>
 
                 <div class="srv-card" data-cat="software">
@@ -532,37 +170,37 @@
         </div>
     </section>
 
-    <!-- SPOTLIGHT SISTEMA COMERCIAL -->
+    <!-- SPOTLIGHT SISTEMAS DE GESTION -->
     <section id="comercios" class="pos-section">
         <div class="container">
             <div class="pos-box">
                 <div>
-                    <span class="pos-tag">Especial Comercios • Pago Único</span>
-                    <h2>Ordená tu mostrador sin pagar alquileres todos los meses</h2>
+                    <span class="pos-tag">Comercios • Clubes • Instituciones</span>
+                    <h2>Elegí la modalidad de gestión que mejor se adapte a tu negocio</h2>
                     <p>
-                        A diferencia de los sistemas en la nube que te cobran abonos mensuales de por vida y se frenan si se corta internet, nuestro sistema se instala en tu PC, funciona <strong>100% offline</strong> y se adapta a la forma de trabajar de tu local.
+                        Contamos con <strong>JSG Gestión (plataforma web con abono mensual)</strong> para administrar tu negocio desde cualquier dispositivo con soporte continuo, y también desarrollamos <strong>sistemas locales a medida (pago único)</strong> para comercios que prefieren operar 100% offline.
                     </p>
-                    <a href="https://wa.me/5491158235167?text=Hola%20jsgtecno,%20tengo%20un%20comercio%20y%20quiero%20ver%20una%20demo%20del%20sistema%20de%20caja%20y%20stock" target="_blank" class="btn btn-mint">
-                        Pedir Demo Sin Cargo ➔
+                    <a href="https://wa.me/5491158235167?text=Hola%20jsgtecno,%20quiero%20consultar%20por%20un%20sistema%20de%20gestion%20para%20mi%20negocio" target="_blank" class="btn btn-mint">
+                        Pedir Demo o Asesoramiento ➔
                     </a>
                 </div>
 
                 <div class="pos-features">
                     <div class="pos-feat">
-                        <strong>⚡ Caja Ágil + 3 Tickets</strong>
-                        <span>Dejá una compra en espera si el cliente se olvidó algo y atendé al siguiente al instante.</span>
+                        <strong>☁️ JSG Gestión Web (Abono Mensual)</strong>
+                        <span>Acceso multiusuario desde PC o celular, actualizaciones y copias de seguridad automáticas en la nube.</span>
                     </div>
                     <div class="pos-feat">
-                        <strong>🚦 Semáforo de Vencimientos</strong>
-                        <span>Control por lotes para vender primero lo próximo a vencer y no tirar mercadería.</span>
+                        <strong>💻 Sistema Local a Medida (Pago Único)</strong>
+                        <span>Instalado en la PC del mostrador, funciona sin internet y sin alquileres mensuales obligatorios.</span>
                     </div>
                     <div class="pos-feat">
-                        <strong>⚖️ Verdulería y Fiambrería</strong>
-                        <span>Cobrá por peso ingresando gramos en caja o tipeando el monto directo de balanza.</span>
+                        <strong>⚡ Caja Ágil, Stock y Vencimientos</strong>
+                        <span>Lector de códigos de barras, pesables por balanza, alertas de stock mínimo y control por lotes.</span>
                     </div>
                     <div class="pos-feat">
-                        <strong>🔐 Cierre de Caja Claro</strong>
-                        <span>Calcula el vuelto solo y separa Efectivo de Transferencia/QR con perfiles Dueño/Cajero.</span>
+                        <strong>🤝 Capacitación y Acompañamiento</strong>
+                        <span>Puesta en marcha en tu local, capacitación práctica para dueños/cajeros y soporte directo.</span>
                     </div>
                 </div>
             </div>
@@ -574,7 +212,7 @@
         <div class="container">
             <div class="sec-header">
                 <span class="sec-tag">Evidencia Técnica</span>
-                <h2>Trabajos reales realizados en taller y en obra</h2>
+                <h2>Trabajos reales realizados en taller, obra e industria</h2>
                 <p>Hacé clic en cualquier imagen para ampliarla o deslizá el comparador de limpieza.</p>
             </div>
 
@@ -589,7 +227,7 @@
                     <div class="case-body">
                         <h3>Reemplazo de Super I/O (EC) Nuvoton</h3>
                         <p>Equipo sin encendido por controlador embebido en corto. Extracción con aire caliente controlado, limpieza de pistas y montaje de componente nuevo sin dañar pads.</p>
-                        <div class="case-tech">Instrumental: Estación Yihua 8786D-I + Microscopio MOS300</div>
+                        <div class="case-tech">Instrumental: Estación de Soldado + Microscopio Trinocular</div>
                     </div>
                 </article>
 
@@ -650,6 +288,34 @@
                         <div class="case-tech">Acceso: Monitoreo 24/7 desde Android / iPhone</div>
                     </div>
                 </article>
+
+                <!-- CASO 6: TABLERO SEGURIDAD ELECTRICA -->
+                <article class="case-card">
+                    <div class="case-media" onclick="openLightbox('img/tablero-seguridad.jpg')">
+                        <img src="img/tablero-seguridad.jpg" alt="Tablero de control con contactores, relés y Arduino">
+                        <span class="case-badge">Automatización Industrial</span>
+                        <span class="zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="case-body">
+                        <h3>Tablero de Control y Seguridad Eléctrica</h3>
+                        <p>Armado de gabinete de potencia y control con contactores, placa de relés, microcontrolador Arduino y software en C# para ensayos automatizados en línea.</p>
+                        <div class="case-tech">Integración: Hardware de potencia + Interfaz C#</div>
+                    </div>
+                </article>
+
+                <!-- CASO 7: BALANZA INDUSTRIAL -->
+                <article class="case-card">
+                    <div class="case-media" onclick="openLightbox('img/balanza-arduino.jpg')">
+                        <img src="img/balanza-arduino.jpg" alt="Integración de Arduino dentro de balanza industrial">
+                        <span class="case-badge">Hardware + Software</span>
+                        <span class="zoom-hint">🔍 Ampliar</span>
+                    </div>
+                    <div class="case-body">
+                        <h3>Control de Peso y Trazabilidad en Balanza</h3>
+                        <p>Integración electrónica embebida en balanza comercial conectada a PC y lector de códigos de barras para validación automática de peso sin errores humanos.</p>
+                        <div class="case-tech">Tecnología: Arduino + Comunicación Serial + C#</div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -673,11 +339,11 @@
                             <span>Inspección trinocular y microsoldadura</span>
                         </div>
                         <div class="tool-item">
-                            <strong>Fuente Yihua 3005D-III</strong>
+                            <strong>Fuente Regulable</strong>
                             <span>Inyección de tensión y detección de cortos</span>
                         </div>
                         <div class="tool-item">
-                            <strong>Estación Yihua 8786D-I</strong>
+                            <strong>Estación Soldado</strong>
                             <span>Soldadura y aire caliente controlado</span>
                         </div>
                         <div class="tool-item">
@@ -700,8 +366,8 @@
 
             <div class="faq-list">
                 <div class="faq-item">
-                    <button class="faq-q">¿El sistema de caja y stock cobra abono mensual? <span>+</span></button>
-                    <div class="faq-a">No. Se entrega con licencia definitiva para tu comercio mediante un pago único. Funciona 100% local en la computadora del mostrador, por lo que no dependés de internet ni pagás alquileres mensuales.</div>
+                    <button class="faq-q">¿Los sistemas de gestión se pagan una sola vez o tienen abono mensual? <span>+</span></button>
+                    <div class="faq-a">Ofrecemos ambas modalidades según lo que necesites: <strong>JSG Gestión Web</strong> funciona con un abono mensual accesible que incluye nube, copias de seguridad automáticas, actualizaciones y soporte continuo. Por otro lado, desarrollamos <strong>sistemas locales a medida de pago único</strong> que se instalan en la PC de tu comercio y funcionan 100% offline sin abonos mensuales.</div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-q">¿Conviene actualizar mi notebook vieja con un disco SSD? <span>+</span></button>
@@ -725,16 +391,15 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <div class="brand">
-                        <div class="brand-logo">JSG</div>
-                        <div class="brand-name">JSG <span>TECNO</span></div>
+                        <img src="img/Logo.jpg" width="80" height="50" alt="JSG TECNO"> 
                     </div>
-                    <p>Diagnósticos de calidad, soluciones garantizadas. Más de 20 años brindando soporte técnico, microelectrónica, seguridad CCTV y desarrollo de software a medida.</p>
+                    <p>Diagnósticos de calidad, soluciones garantizadas. Más de 20 años brindando soporte técnico, microelectrónica, seguridad CCTV, automatización y sistemas de gestión.</p>
                 </div>
                 <div>
                     <h4>Secciones</h4>
                     <ul>
                         <li><a href="#servicios">Servicios Técnicos</a></li>
-                        <li><a href="#comercios">Sistema para Comercios</a></li>
+                        <li><a href="#comercios">Sistemas de Gestión</a></li>
                         <li><a href="#trabajos">Trabajos Realizados</a></li>
                         <li><a href="#laboratorio">Laboratorio</a></li>
                     </ul>
@@ -765,69 +430,8 @@
         <span class="lightbox-close">&times;</span>
         <img id="lightboxImg" src="" alt="Vista ampliada">
     </div>
+    
+    <script src="js/main.js"></script>
 
-    <script>
-        // 1. Asistente de consulta rapida WhatsApp
-        let selectedTopic = "Reparación / Upgrade de PC o Notebook";
-        document.querySelectorAll('#chipGroup .chip').forEach(chip => {
-            chip.addEventListener('click', () => {
-                document.querySelectorAll('#chipGroup .chip').forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
-                selectedTopic = chip.dataset.topic;
-            });
-        });
-
-        document.getElementById('sendWaBtn').addEventListener('click', () => {
-            const detail = document.getElementById('quoteDetail').value.trim();
-            let msg = `Hola, vi la web de JSG Tecno. Me interesa consultar por: *${selectedTopic}*.`;
-            if (detail) msg += `
-Detalle: ${detail}`;
-            window.open(`https://wa.me/5491158235167?text=${encodeURIComponent(msg)}`, '_blank');
-        });
-
-        // 2. Filtro de servicios
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const filter = btn.dataset.filter;
-                document.querySelectorAll('.srv-card').forEach(card => {
-                    if (filter === 'all' || card.dataset.cat === filter) {
-                        card.classList.remove('hidden');
-                    } else {
-                        card.classList.add('hidden');
-                    }
-                });
-            });
-        });
-
-        // 3. Comparador Antes / Despues interactivo
-        const baSlider = document.getElementById('baSlider');
-        const baAfter = document.getElementById('baAfter');
-        const baDivider = document.getElementById('baDivider');
-        if (baSlider) {
-            baSlider.addEventListener('input', (e) => {
-                const val = e.target.value;
-                baAfter.style.clipPath = `inset(0 0 0 ${val}%)`;
-                baDivider.style.left = `${val}%`;
-            });
-        }
-
-        // 4. Acordeon FAQ
-        document.querySelectorAll('.faq-q').forEach(btn => {
-            btn.addEventListener('click', () => {
-                btn.parentElement.classList.toggle('open');
-            });
-        });
-
-        // 5. Lightbox para ampliar fotos
-        function openLightbox(src) {
-            document.getElementById('lightboxImg').src = src;
-            document.getElementById('lightbox').classList.add('open');
-        }
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('open');
-        }
-    </script>
 </body>
 </html>
