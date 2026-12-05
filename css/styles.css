@@ -393,3 +393,55 @@
     height: 100%;
     object-fit: cover;
 }
+
+/* === ÍCONOS VECTORIALES (LUCIDE + REDES) === */
+.srv-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--navy);
+    stroke-width: 2;
+}
+
+.pos-feat strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pos-feat strong svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--mint);
+    flex-shrink: 0;
+}
+
+.icon-inline {
+    width: 18px;
+    height: 18px;
+    vertical-align: -3px;
+    margin-right: 6px;
+}
+
+.wa-float {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wa-float svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.footer-social-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-social-item svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
