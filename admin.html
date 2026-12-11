@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Taller | JSG Tecno</title>
+    <link rel="icon" type="image/jpeg" href="img/Logo.jpg">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="brand">
+                      <div class="brand" >
+                       <img src="img/Logo2.JPG" alt="JSG TECNO" style="width: 70px; height: auto; border-radius: 8px;">
+                    </div>
+                <span class="brand-name">JSG <span>TECNO</span></span>
+            </a>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <span id="techUserBadge" style="font-size: 0.82rem; color: var(--mint); font-weight: 700;"></span>
+                <button id="btnLogout" class="btn btn-outline" style="display: none; padding: 7px 14px; font-size: 0.82rem;">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="taller-wrap">
+        <div class="container">
+            <div id="loginView" class="taller-card" style="max-width: 420px; margin: 40px auto;">
+                <h2 style="margin-bottom: 6px;">Ingreso al Laboratorio</h2>
+                <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 18px;">Iniciá sesión con tu cuenta autorizada de JSG Tecno.</p>
+                <form id="loginForm">
+                    <div style="margin-bottom: 12px;">
+                        <label class="taller-label" for="loginEmail">Correo electrónico</label>
+                        <input class="taller-input" type="email" id="loginEmail" placeholder="tu-correo@gmail.com" required>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <label class="taller-label" for="loginPass">Contraseña</label>
+                        <input class="taller-input" type="password" id="loginPass" required>
+                    </div>
+                    <button type="submit" class="btn btn-mint" style="width: 100%;">Entrar al Panel</button>
+                    <div class="alert-error" id="loginError">Credenciales incorrectas.</div>
+                </form>
+            </div>
+
+            <div id="panelView" style="display: none;">
+                <div class="admin-grid">
+                    <div class="taller-card">
+                        <h3 style="margin-bottom: 14px; color: var(--mint);">+ Nueva Orden de Ingreso</h3>
+                        <form id="newOrderForm">
+                            <div class="form-row-2">
+                                <div>
+                                    <label class="taller-label" for="newCliente">Cliente *</label>
+                                    <input class="taller-input" type="text" id="newCliente" placeholder="Nombre y Apellido" required>
+                                </div>
+                                <div>
+                                    <label class="taller-label" for="newCelular">Celular (WhatsApp) *</label>
+                                    <input class="taller-input" type="text" id="newCelular" placeholder="Ej: 5493446585167" required>
+                                </div>
+                            </div>
+                            <div class="form-row-2">
+                                <div>
+                                    <label class="taller-label" for="newTipo">Tipo de Equipo *</label>
+                                    <select class="taller-select" id="newTipo"></select>
+                                </div>
+                                <div>
+                                    <label class="taller-label" for="newModelo">Marca y Modelo *</label>
+                                    <input class="taller-input" type="text" id="newModelo" placeholder="Ej: PS4 Slim / Dell Inspiron" required>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <label class="taller-label">Checklist rápido de recepción</label>
+                                <div class="chk-group" id="chkGroup"></div>
+                                <input class="taller-input" type="text" id="newAccesorios" placeholder="Detalle estético y accesorios...">
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <label class="taller-label" for="newSolicitud">Solicitud inicial del cliente *</label>
+                                <textarea class="taller-textarea" id="newSolicitud" rows="2" placeholder="Ej: Optimizar Windows / No da imagen HDMI" required></textarea>
+                            </div>
+                            <div class="form-row-2">
+                                <div>
+                                    <label class="taller-label" for="newSenia">Seña / Diagnóstico abonado ($)</label>
+                                    <input class="taller-input" type="number" id="newSenia" value="0" min="0">
+                                </div>
+                                <div>
+                                    <label class="taller-label" for="newNotas">Notas privadas (Claves / Interno)</label>
+                                    <input class="taller-input" type="text" id="newNotas" placeholder="Ej: Clave Win: 1234">
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 16px;">
+                                <label class="taller-label" for="newFotos">Fotos de ingreso (Opcional - se comprimen solas)</label>
+                                <input class="taller-input" type="file" id="newFotos" accept="image/*" multiple>
+                            </div>
+                            <button type="submit" class="btn btn-mint" id="btnCrearOrden" style="width: 100%;">Registrar Orden</button>
+                        </form>
+                    </div>
+                    <div class="taller-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+                            <h3>Órdenes en Taller</h3>
+                            <select class="taller-select" id="filtroEstado" style="width: auto; padding: 7px 12px; font-size: 0.85rem;">
+                                <option value="ACTIVAS">Activas (No entregadas)</option>
+                                <option value="TODAS">Todas</option>
+                            </select>
+                        </div>
+                        <input class="taller-input" type="text" id="buscadorAdmin" placeholder="Buscar por código, cliente o equipo..." style="margin-bottom: 14px;">
+                        <div id="listaOrdenes">Cargando órdenes...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-bg" id="editModal">
+        <div class="modal-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 id="modalTitle">Editar Orden</h3>
+                <button type="button" id="btnCloseModal" class="btn btn-outline" style="padding: 4px 12px;">×</button>
+            </div>
+            <div style="display: flex; gap: 14px; align-items: center; background: var(--bg-dark); padding: 12px; border-radius: 12px; margin-bottom: 14px; border: 1px solid var(--navy-border);">
+                <img id="modalQrImg" src="" alt="QR Orden" style="width: 84px; height: 84px; background: #fff; padding: 4px; border-radius: 8px;">
+                <div>
+                    <strong id="modalCodigoLabel" style="color: var(--mint); font-size: 1.05rem;">-</strong>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin: 2px 0 8px;">Link directo de seguimiento online para el cliente</p>
+                    <a id="modalWaBtn" href="#" target="_blank" class="btn btn-mint" style="padding: 6px 12px; font-size: 0.8rem;">Enviar link por WhatsApp</a>
+                </div>
+            </div>
+            <form id="editOrderForm">
+                <input type="hidden" id="editId">
+                <div class="form-row-2">
+                    <div>
+                        <label class="taller-label" for="editEstado">Estado Actual</label>
+                        <select class="taller-select" id="editEstado"></select>
+                    </div>
+                    <div>
+                        <label class="taller-label" for="editPresupuesto">Presupuesto Total ($)</label>
+                        <input class="taller-input" type="number" id="editPresupuesto" min="0">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div>
+                        <label class="taller-label" for="editSenia">Seña / Abonado ($)</label>
+                        <input class="taller-input" type="number" id="editSenia" min="0">
+                    </div>
+                    <div>
+                        <label class="taller-label" for="editCosto">Costo Repuestos (Privado $)</label>
+                        <input class="taller-input" type="number" id="editCosto" min="0">
+                    </div>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label class="taller-label" for="editAcordado">Trabajo Final Acordado (si hubo cambio de alcance)</label>
+                    <input class="taller-input" type="text" id="editAcordado" placeholder="Dejar vacío si no cambió lo inicial">
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label class="taller-label" for="editInforme">Informe Técnico (Visible al cliente)</label>
+                    <textarea class="taller-textarea" id="editInforme" rows="2"></textarea>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label class="taller-label" for="editNotas">Notas Internas Privadas (Solo taller)</label>
+                    <textarea class="taller-textarea" id="editNotas" rows="2"></textarea>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label class="taller-label" for="editFotos">Agregar más fotos</label>
+                    <input class="taller-input" type="file" id="editFotos" accept="image/*" multiple>
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <label class="taller-label" for="editMovimiento">Registrar movimiento en bitácora *</label>
+                    <input class="taller-input" type="text" id="editMovimiento" placeholder="Ej: Diagnóstico listo, se envía presupuesto" required>
+                </div>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 14px; cursor: pointer;">
+                    <input type="checkbox" id="editVisibleCliente" checked>
+                    <span>Mostrar este movimiento en el historial del cliente</span>
+                </label>
+                <button type="submit" class="btn btn-mint" id="btnGuardarEdit" style="width: 100%;">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Orden | JSG Tecno - Gualeguaychú</title>
+    <link rel="icon" type="image/jpeg" href="img/Logo.jpg">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <a href="index.html" class="brand">
+                      <div class="brand" >
+                       <img src="img/Logo2.JPG" alt="JSG TECNO" style="width: 70px; height: auto; border-radius: 8px;">
+                    </div>
+                <span class="brand-name">JSG <span>TECNO</span></span>
+            </a>
+            <a href="index.html" class="btn btn-outline">
+                <i data-lucide="arrow-left" class="icon-inline"></i>Volver al inicio
+            </a>
+        </div>
+    </header>
+
+    <section class="taller-wrap">
+        <div class="container">
+            <div class="taller-card" style="max-width: 720px; margin: 0 auto;">
+                <span class="badge-exp"><i data-lucide="search" class="icon-inline"></i>Seguimiento de Taller</span>
+                <h1 style="font-size: 1.75rem; margin-bottom: 6px;">Consultá el estado de tu equipo</h1>
+                <p style="color: #94a3b8; font-size: 0.94rem;">Ingresá el código de orden y los últimos 4 dígitos de tu celular.</p>
+<p style="margin-top: 12px; font-size: 0.82rem; color: #94a3b8;">
+    ¿Querés ver cómo funciona? Probá con nuestra orden de muestra: 
+    <strong style="color: var(--mint);">JSG-101</strong> y últimos 4 dígitos <strong style="color: var(--mint);">5167</strong>.
+</p>
+
+                <form class="track-form-grid" id="trackForm">
+                    <div>
+                        <label class="taller-label" for="ordenInput">N° de Orden</label>
+                        <input class="taller-input" type="text" id="ordenInput" placeholder="Ej: JSG-101" required>
+                    </div>
+                    <div>
+                        <label class="taller-label" for="celInput">Últimos 4 del celular</label>
+                        <input class="taller-input" type="text" id="celInput" maxlength="4" placeholder="Ej: 5167" required>
+                    </div>
+                    <button type="submit" class="btn btn-mint" id="btnBuscar" style="height: 44px;">Consultar</button>
+                </form>
+
+                <div class="alert-error" id="errorMsg">
+                    No encontramos ninguna orden con esos datos. Verificá el código y los últimos 4 dígitos de tu celular.
+                </div>
+
+                <div id="resultCard" style="display: none; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--navy-border);">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+                        <div>
+                            <span class="badge-exp" id="resCodigo" style="margin-bottom: 6px;">JSG-101</span>
+                            <h2 id="resEquipo" style="font-size: 1.35rem;">Equipo</h2>
+                            <span id="resCliente" style="font-size: 0.85rem; color: #94a3b8;">Cliente</span>
+                        </div>
+                        <div style="text-align: right;">
+                            <span style="font-size: 0.78rem; color: #94a3b8; display: block;">Total / Saldo pendiente</span>
+                            <strong id="resPresupuesto" style="font-size: 1.35rem; color: var(--mint);">$ 0</strong>
+                            <small id="resSenia" style="display: block; color: #94a3b8; font-size: 0.78rem;"></small>
+                        </div>
+                    </div>
+
+                    <div class="steps-bar" id="stepsBar">
+                        <div class="step-item" data-step="Ingresado">1. Ingresado</div>
+                        <div class="step-item" data-step="En diagnóstico">2. Diagnóstico</div>
+                        <div class="step-item" data-step="Presupuesto enviado">3. Presupuesto</div>
+                        <div class="step-item" data-step="En reparación">4. En proceso</div>
+                        <div class="step-item" data-step="Listo para retirar">5. Listo / Entregado</div>
+                    </div>
+
+                    <div class="taller-box">
+                        <h4>Estado físico y accesorios al ingresar</h4>
+                        <p id="resAccesorios">-</p>
+                    </div>
+
+                    <div class="taller-box">
+                        <h4>Solicitud inicial al ingresar</h4>
+                        <p id="resSolicitud">-</p>
+                    </div>
+
+                    <div class="taller-box" id="boxAcordado" style="display: none; border-color: rgba(63,184,143,0.45);">
+                        <h4 style="color: var(--mint);">Trabajo final acordado</h4>
+                        <p id="resAcordado">-</p>
+                    </div>
+
+                    <div class="taller-box">
+                        <h4>Informe técnico del laboratorio</h4>
+                        <p id="resInforme">-</p>
+                    </div>
+
+                    <div class="taller-box" id="boxFotos" style="display: none;">
+                        <h4>Evidencia fotográfica</h4>
+                        <div id="resFotos" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 8px;"></div>
+                    </div>
+
+                    <div class="taller-box">
+                        <h4>Historial de movimientos</h4>
+                        <div id="resHistorial" style="margin-top: 10px;"></div>
+                    </div>
+
+                    <a id="waConsultBtn" href="#" target="_blank" class="btn btn-mint" style="width: 100%; margin-top: 8px;">
+                        Consultar o coordinar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+      <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/seguimiento.js"></script>
+</body>
+</html>
