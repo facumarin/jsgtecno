@@ -99,14 +99,21 @@ form.addEventListener("submit", async (e) => {
   const cuit = inputCuit.value.replace(/\D/g, "");
   const entidad = selectBanco.value.trim();
   const numero = inputCheque.value.replace(/\D/g, "");
+  const tieneCuit = cuit.length === 11;
+  const tieneCheque = Boolean(entidad && numero);
 
   if (!clave) {
     mostrarError("Ingresá la clave de acceso.");
     return;
   }
 
-  if (cuit.length !== 11) {
-    mostrarError("Ingresá un CUIT, CUIL o CDI válido de 11 dígitos.");
+  if (!cuit && !tieneCheque) {
+    mostrarError("Ingresá un CUIT/CUIL/CDI de 11 dígitos, o bien banco y número de cheque.");
+    return;
+  }
+
+  if (cuit && !tieneCuit) {
+    mostrarError("El CUIT, CUIL o CDI debe tener 11 dígitos.");
     return;
   }
 
@@ -120,45 +127,48 @@ form.addEventListener("submit", async (e) => {
   panelResultado.classList.add("oculto");
 
   try {
-    const tareas = [
-      fetch(`${API}?tipo=cuit&cuit=${encodeURIComponent(cuit)}`, {
-        headers: headersAuth()
-      })
-    ];
-    if (entidad && numero) {
-      tareas.push(
+    let datosCuit = null;
+    let datosCheque = null;
+    const pedidos = [];
+
+    if (tieneCuit) {
+      pedidos.push(
+        fetch(`${API}?tipo=cuit&cuit=${encodeURIComponent(cuit)}`, {
+          headers: headersAuth()
+        }).then(async (res) => {
+          const json = await leerJsonSeguro(res);
+          if (res.status === 401) throw new Error("Clave incorrecta.");
+          if (!res.ok) {
+            throw new Error(
+              [json.error, json.detalle].filter(Boolean).join(" — ") ||
+                "Error al consultar CUIT."
+            );
+          }
+          datosCuit = json;
+        })
+      );
+    }
+
+    if (tieneCheque) {
+      pedidos.push(
         fetch(
           `${API}?tipo=cheque&entidad=${encodeURIComponent(entidad)}&numero=${encodeURIComponent(numero)}`,
           { headers: headersAuth() }
-        )
+        ).then(async (res) => {
+          const json = await leerJsonSeguro(res);
+          if (res.status === 401) throw new Error("Clave incorrecta.");
+          if (!res.ok) {
+            throw new Error(
+              [json.error, json.detalle].filter(Boolean).join(" — ") ||
+                "Error al consultar cheque."
+            );
+          }
+          datosCheque = json;
+        })
       );
     }
 
-    const respuestas = await Promise.all(tareas);
-    const datosCuit = await leerJsonSeguro(respuestas[0]);
-    if (respuestas[0].status === 401) {
-      throw new Error("Clave incorrecta.");
-    }
-    if (!respuestas[0].ok) {
-      throw new Error(
-        [datosCuit.error, datosCuit.detalle].filter(Boolean).join(" — ") ||
-          "Error al consultar CUIT."
-      );
-    }
-
-    let datosCheque = null;
-    if (respuestas[1]) {
-      datosCheque = await leerJsonSeguro(respuestas[1]);
-      if (respuestas[1].status === 401) {
-        throw new Error("Clave incorrecta.");
-      }
-      if (!respuestas[1].ok) {
-        throw new Error(
-          [datosCheque.error, datosCheque.detalle].filter(Boolean).join(" — ") ||
-            "Error al consultar cheque."
-        );
-      }
-    }
+    await Promise.all(pedidos);
 
     localStorage.setItem("bcra_clave", clave);
     if (selectBanco.options.length <= 1) {
@@ -212,39 +222,13 @@ function renderizarResultado(datosCuit, datosCheque) {
     cantRechazados: chequesRechazados.length
   });
 
-  if (estado.clase === "verde" && (errorDeudas || errorRechazados)) {
+  if (datosCuit && estado.clase === "verde" && (errorDeudas || errorRechazados)) {
     estado = {
       clase: "amarillo",
       titulo: "AMARILLO: Consulta incompleta (BCRA en mantenimiento)",
       mensaje: "Una o más bases del BCRA no respondieron. No tomar este resultado como cliente sin deudas."
     };
   }
-
-  const htmlDeudas = errorDeudas
-    ? `<p>No disponible ahora (${escaparHtml(errorDeudas)}).</p>`
-    : entidadesDeuda.length
-      ? `<ul class="lista">${entidadesDeuda
-          .map(
-            (e) =>
-              `<li><strong>${escaparHtml(e.entidad)}</strong> — Situación ${escaparHtml(
-                e.situacion
-              )} — Monto informado: $${escaparHtml(e.monto)} mil</li>`
-          )
-          .join("")}</ul>`
-      : `<p>Sin deudas informadas en el último período del BCRA.</p>`;
-
-  const htmlRechazados = errorRechazados
-    ? `<p>No disponible ahora (${escaparHtml(errorRechazados)}).</p>`
-    : chequesRechazados.length
-      ? `<ul class="lista">${chequesRechazados
-          .map(
-            (ch) =>
-              `<li>Cheque <strong>${escaparHtml(ch.nroCheque)}</strong> (${escaparHtml(
-                ch.fechaRechazo
-              )}) — $${escaparHtml(ch.monto)} — Causal: ${escaparHtml(ch.causal)}</li>`
-          )
-          .join("")}</ul>`
-      : `<p>Sin cheques rechazados informados.</p>`;
 
   const htmlCheque = datosCheque
     ? `<div class="tarjeta">
@@ -257,6 +241,43 @@ function renderizarResultado(datosCuit, datosCheque) {
        </div>`
     : "";
 
+  const htmlCuit = datosCuit
+    ? `<div class="tarjeta">
+         <h3>${escaparHtml(resultadoDeuda?.denominacion || "Situación crediticia (BCRA)")}</h3>
+         ${
+           errorDeudas
+             ? `<p>No disponible ahora (${escaparHtml(errorDeudas)}).</p>`
+             : entidadesDeuda.length
+               ? `<ul class="lista">${entidadesDeuda
+                   .map(
+                     (e) =>
+                       `<li><strong>${escaparHtml(e.entidad)}</strong> — Situación ${escaparHtml(
+                         e.situacion
+                       )} — Monto informado: $${escaparHtml(e.monto)} mil</li>`
+                   )
+                   .join("")}</ul>`
+               : `<p>Sin deudas informadas en el último período del BCRA.</p>`
+         }
+       </div>
+       <div class="tarjeta">
+         <h3>Cheques rechazados (${chequesRechazados.length})</h3>
+         ${
+           errorRechazados
+             ? `<p>No disponible ahora (${escaparHtml(errorRechazados)}).</p>`
+             : chequesRechazados.length
+               ? `<ul class="lista">${chequesRechazados
+                   .map(
+                     (ch) =>
+                       `<li>Cheque <strong>${escaparHtml(ch.nroCheque)}</strong> (${escaparHtml(
+                         ch.fechaRechazo
+                       )}) — $${escaparHtml(ch.monto)} — Causal: ${escaparHtml(ch.causal)}</li>`
+                   )
+                   .join("")}</ul>`
+               : `<p>Sin cheques rechazados informados.</p>`
+         }
+       </div>`
+    : "";
+
   panelResultado.classList.remove("oculto");
   panelResultado.innerHTML = `
     <div class="semaforo ${estado.clase}">
@@ -264,14 +285,7 @@ function renderizarResultado(datosCuit, datosCheque) {
       <p>${escaparHtml(estado.mensaje)}</p>
     </div>
     ${htmlCheque}
-    <div class="tarjeta">
-      <h3>${escaparHtml(resultadoDeuda?.denominacion || "Situación crediticia (BCRA)")}</h3>
-      ${htmlDeudas}
-    </div>
-    <div class="tarjeta">
-      <h3>Cheques rechazados (${chequesRechazados.length})</h3>
-      ${htmlRechazados}
-    </div>
+    ${htmlCuit}
   `;
 }
 
