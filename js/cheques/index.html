@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Cheques y CUIT - BCRA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <h1>Control rápido de cheques</h1>
+      <p>Consulta directa a datos públicos del BCRA (no garantiza fondos al cobro).</p>
+    </header>
+
+    <form id="form-consulta" class="tarjeta" novalidate>
+      <div class="campo">
+        <label for="cuit">CUIT, CUIL o CDI del librador (11 dígitos)</label>
+        <input
+          type="text"
+          id="cuit"
+          name="cuit"
+          inputmode="numeric"
+          placeholder="Ej: 20123456789"
+          maxlength="13"
+          required
+        />
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="banco">Banco emisor (opcional)</label>
+          <select id="banco" name="banco">
+            <option value="">Cargando bancos del BCRA...</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="cheque">N.º de cheque (opcional)</label>
+          <input
+            type="text"
+            id="cheque"
+            name="cheque"
+            inputmode="numeric"
+            placeholder="Ej: 12345678"
+          />
+        </div>
+      </div>
+
+      <button type="submit" id="btn-consultar">Consultar estado</button>
+    </form>
+
+    <section id="resultado" class="oculto" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

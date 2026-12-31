@@ -1,0 +1,154 @@
+:root {
+  --fondo: #f1f5f9;
+  --tarjeta: #ffffff;
+  --texto: #0f172a;
+  --suave: #475569;
+  --borde: #cbd5e1;
+  --primario: #1e40af;
+  --verde-bg: #ecfdf5;
+  --verde-borde: #10b981;
+  --verde-txt: #065f46;
+  --amarillo-bg: #fffbeb;
+  --amarillo-borde: #f59e0b;
+  --amarillo-txt: #92400e;
+  --rojo-bg: #fef2f2;
+  --rojo-borde: #ef4444;
+  --rojo-txt: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.45;
+}
+
+.contenedor {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.encabezado h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+.encabezado p {
+  margin: 0 0 20px;
+  color: var(--suave);
+  font-size: 0.92rem;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .fila {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--primario);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.semaforo {
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border-left: 6px solid;
+}
+
+.semaforo.verde {
+  background: var(--verde-bg);
+  border-color: var(--verde-borde);
+  color: var(--verde-txt);
+}
+
+.semaforo.amarillo {
+  background: var(--amarillo-bg);
+  border-color: var(--amarillo-borde);
+  color: var(--amarillo-txt);
+}
+
+.semaforo.rojo {
+  background: var(--rojo-bg);
+  border-color: var(--rojo-borde);
+  color: var(--rojo-txt);
+}
+
+.semaforo h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+}
+
+.semaforo p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.lista {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+.lista li {
+  margin-bottom: 6px;
+}
+
+.oculto {
+  display: none;
+}
