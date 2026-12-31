@@ -3,17 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control de Cheques y CUIT - BCRA</title>
+  <title>Control de Cheques y CUIT | JSG Tecno</title>
+  <link rel="icon" type="image/jpeg" href="../img/Logo2.JPG" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <header class="barra">
+    <div class="barra-inner">
+      <a href="/" class="brand">
+        <img src="../img/Logo2.JPG" alt="JSG TECNO" style="width: 70px; height: auto; border-radius: 8px;" />
+        <span class="brand-name">JSG <span>TECNO</span></span>
+      </a>
+      <a class="volver" href="/">Volver al inicio</a>
+    </div>
+  </header>
+
   <main class="contenedor">
-    <header class="encabezado">
+    <section class="encabezado">
       <h1>Control rápido de cheques</h1>
       <p>Consulta directa a datos públicos del BCRA (no garantiza fondos al cobro).</p>
-    </header>
+    </section>
 
     <form id="form-consulta" class="tarjeta" novalidate>
+      <div class="campo">
+        <label for="clave">Clave de acceso (se guarda en este equipo)</label>
+        <input
+          type="password"
+          id="clave"
+          name="clave"
+          autocomplete="current-password"
+          placeholder="Ingresá la clave una sola vez"
+          required
+        />
+      </div>
+
       <div class="campo">
         <label for="cuit">CUIT, CUIL o CDI del librador (11 dígitos)</label>
         <input
@@ -31,7 +54,7 @@
         <div class="campo">
           <label for="banco">Banco emisor (opcional)</label>
           <select id="banco" name="banco">
-            <option value="">Cargando bancos del BCRA...</option>
+            <option value="">Ingresá la clave para cargar bancos</option>
           </select>
         </div>
 

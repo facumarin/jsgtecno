@@ -1,3 +1,5 @@
+import crypto from "node:crypto";
+
 const BASE = "https://api.bcra.gob.ar";
 
 const HEADERS_BCRA = {
@@ -7,6 +9,12 @@ const HEADERS_BCRA = {
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
   "Cache-Control": "no-cache"
 };
+
+function claveValida(recibida, esperada) {
+  const a = Buffer.from(String(recibida || ""), "utf8");
+  const b = Buffer.from(String(esperada || ""), "utf8");
+  return b.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 
 async function consultarJson(url) {
   const respuesta = await fetch(url, { headers: HEADERS_BCRA });
@@ -29,6 +37,13 @@ async function consultarJson(url) {
 }
 
 export async function handler(event) {
+  const headers = event.headers || {};
+  const clave = headers["x-clave"] || headers["X-Clave"] || "";
+
+  if (!claveValida(clave, process.env.CLAVE_TALLER)) {
+    return responder(401, { error: "Clave incorrecta." });
+  }
+
   const params = event.queryStringParameters || {};
   const tipo = params.tipo;
 

@@ -1,11 +1,18 @@
 const API = "/.netlify/functions/bcra";
 
 const form = document.getElementById("form-consulta");
+const inputClave = document.getElementById("clave");
 const selectBanco = document.getElementById("banco");
 const inputCuit = document.getElementById("cuit");
 const inputCheque = document.getElementById("cheque");
 const btnConsultar = document.getElementById("btn-consultar");
 const panelResultado = document.getElementById("resultado");
+
+inputClave.value = localStorage.getItem("bcra_clave") || "";
+
+function headersAuth() {
+  return { "x-clave": inputClave.value };
+}
 
 function escaparHtml(texto) {
   return String(texto ?? "")
@@ -15,10 +22,30 @@ function escaparHtml(texto) {
     .replace(/"/g, "&quot;");
 }
 
-async function cargarBancos() {
+async function leerJsonSeguro(respuesta) {
+  const texto = await respuesta.text();
   try {
-    const res = await fetch(`${API}?tipo=entidades`);
-    const payload = await res.json();
+    return JSON.parse(texto);
+  } catch {
+    throw new Error(
+      `El servidor de consultas no respondió (HTTP ${respuesta.status}). Verificá que esté corriendo Netlify y volvé a intentar.`
+    );
+  }
+}
+
+async function cargarBancos() {
+  if (!inputClave.value) {
+    selectBanco.innerHTML = '<option value="">Ingresá la clave para cargar bancos</option>';
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API}?tipo=entidades`, { headers: headersAuth() });
+    if (res.status === 401) {
+      selectBanco.innerHTML = '<option value="">Clave incorrecta</option>';
+      return;
+    }
+    const payload = await leerJsonSeguro(res);
     const lista = payload?.data?.results || [];
 
     selectBanco.innerHTML = '<option value="">Seleccionar banco...</option>';
@@ -68,9 +95,15 @@ function evaluarSemaforo({ chequeDenunciado, peorSituacion, cantRechazados }) {
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
+  const clave = inputClave.value;
   const cuit = inputCuit.value.replace(/\D/g, "");
   const entidad = selectBanco.value.trim();
   const numero = inputCheque.value.replace(/\D/g, "");
+
+  if (!clave) {
+    mostrarError("Ingresá la clave de acceso.");
+    return;
+  }
 
   if (cuit.length !== 11) {
     mostrarError("Ingresá un CUIT, CUIL o CDI válido de 11 dígitos.");
@@ -87,27 +120,49 @@ form.addEventListener("submit", async (e) => {
   panelResultado.classList.add("oculto");
 
   try {
-    const tareas = [fetch(`${API}?tipo=cuit&cuit=${encodeURIComponent(cuit)}`)];
+    const tareas = [
+      fetch(`${API}?tipo=cuit&cuit=${encodeURIComponent(cuit)}`, {
+        headers: headersAuth()
+      })
+    ];
     if (entidad && numero) {
       tareas.push(
         fetch(
-          `${API}?tipo=cheque&entidad=${encodeURIComponent(entidad)}&numero=${encodeURIComponent(numero)}`
+          `${API}?tipo=cheque&entidad=${encodeURIComponent(entidad)}&numero=${encodeURIComponent(numero)}`,
+          { headers: headersAuth() }
         )
       );
     }
 
     const respuestas = await Promise.all(tareas);
-    const datosCuit = await respuestas[0].json();
+    const datosCuit = await leerJsonSeguro(respuestas[0]);
+    if (respuestas[0].status === 401) {
+      throw new Error("Clave incorrecta.");
+    }
     if (!respuestas[0].ok) {
-      throw new Error(datosCuit.error || "Error al consultar CUIT.");
+      throw new Error(
+        [datosCuit.error, datosCuit.detalle].filter(Boolean).join(" — ") ||
+          "Error al consultar CUIT."
+      );
     }
 
     let datosCheque = null;
     if (respuestas[1]) {
-      datosCheque = await respuestas[1].json();
-      if (!respuestas[1].ok) {
-        throw new Error(datosCheque.error || "Error al consultar cheque.");
+      datosCheque = await leerJsonSeguro(respuestas[1]);
+      if (respuestas[1].status === 401) {
+        throw new Error("Clave incorrecta.");
       }
+      if (!respuestas[1].ok) {
+        throw new Error(
+          [datosCheque.error, datosCheque.detalle].filter(Boolean).join(" — ") ||
+            "Error al consultar cheque."
+        );
+      }
+    }
+
+    localStorage.setItem("bcra_clave", clave);
+    if (selectBanco.options.length <= 1) {
+      cargarBancos();
     }
 
     renderizarResultado(datosCuit, datosCheque);
@@ -219,6 +274,5 @@ function renderizarResultado(datosCuit, datosCheque) {
     </div>
   `;
 }
-
 
 cargarBancos();
